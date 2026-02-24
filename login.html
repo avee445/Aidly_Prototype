@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aidly - התחברות למערכת</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+        .logo {
+            color: #2e8b57;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #6c757d;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #495057;
+            font-size: 14px;
+        }
+        .input-group input {
+            width: 90%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .btn-login {
+            width: 100%;
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .btn-login:hover {
+            background-color: #246c44;
+        }
+        .role-switch {
+            font-size: 14px;
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo">Aidly</div>
+        <div class="subtitle" id="login-subtitle">התחברות מתנדבים</div>
+
+        <div class="input-group">
+            <label for="usernameInput">מספר טלפון / אימייל</label>
+            <input type="text" id="usernameInput" placeholder="הכנס פרטי זיהוי...">
+        </div>
+
+        <div class="input-group">
+            <label for="passwordInput">סיסמה</label>
+            <input type="password" id="passwordInput" placeholder="הכנס סיסמה...">
+        </div>
+
+        <button id="loginButton" class="btn-login" onclick="performLogin()">היכנס למערכת</button>
+
+        <div class="role-switch" id="roleSwitchBtn" onclick="toggleRole()">
+            מעבר להתחברות מנהל מערכת (רכז)
+        </div>
+        <div class="role-switch" style="margin-top: 10px; color: #2e8b57;" onclick="window.location.href='register.html'">
+            מתנדב חדש? לחץ כאן להצטרפות!
+        </div>
+    </div>
+
+    <script>
+        let isManagerLogin = false;
+
+        // פונקציה שמחליפה את סוג ההתחברות (מנהל/מתנדב)
+        function toggleRole() {
+            isManagerLogin = !isManagerLogin;
+            const subtitle = document.getElementById('login-subtitle');
+            const switchBtn = document.getElementById('roleSwitchBtn');
+
+            if(isManagerLogin) {
+                subtitle.innerText = "התחברות מנהל מערכת (רכז)";
+                switchBtn.innerText = "מעבר להתחברות מתנדבים";
+            } else {
+                subtitle.innerText = "התחברות מתנדבים";
+                switchBtn.innerText = "מעבר להתחברות מנהל מערכת (רכז)";
+            }
+        }
+
+        // פונקציה שמדמה אימות ומעבירה לדף המתאים
+        function performLogin() {
+            const username = document.getElementById('usernameInput').value;
+            const password = document.getElementById('passwordInput').value;
+
+            if(username === "" || password === "") {
+                alert("אנא מלא את כל השדות");
+                return;
+            }
+
+            // סימולציה של הצלחה בהתחברות ומעבר קבצים
+            if(isManagerLogin) {
+                // מפנה לקובץ לוח הבקרה של המנהל
+                window.location.href = "manager_dashboard.html";
+            } else {
+                // מפנה לקובץ האפליקציה של המתנדב
+                window.location.href = "volunteer_app.html";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aidly - הרשמת מתנדב חדש</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .register-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .header-title {
+            text-align: center;
+            color: #2e8b57;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #495057;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .input-group input[type="text"],
+        .input-group input[type="password"],
+        .input-group input[type="tel"] {
+            width: 90%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        /* אזור בחירת כישורים וציוד */
+        .skills-section {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #e9ecef;
+        }
+        .skills-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .checkbox-group input {
+            margin-left: 10px;
+            transform: scale(1.2);
+        }
+        .checkbox-group label {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        .btn-submit:hover {
+            background-color: #246c44;
+        }
+        .back-to-login {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .back-to-login a {
+            color: #007bff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .back-to-login a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        <div class="header-title">הצטרפות ל-Aidly</div>
+        <div class="subtitle">הפוך למתנדב ועזור לקשישים בקהילה שלך</div>
+
+        <div class="input-group">
+            <label for="fullName">שם מלא</label>
+            <input type="text" id="fullName" placeholder="לדוגמה: מאלק ספורי">
+        </div>
+
+        <div class="input-group">
+            <label for="phone">מספר טלפון נייד</label>
+            <input type="tel" id="phone" placeholder="05X-XXXXXXX">
+        </div>
+
+        <div class="input-group">
+            <label for="city">עיר / יישוב מגורים (לצורך התאמת משימות)</label>
+            <input type="text" id="city" placeholder="לדוגמה: יפיע, נצרת">
+        </div>
+
+        <div class="input-group">
+            <label for="password">בחר סיסמה</label>
+            <input type="password" id="password" placeholder="לפחות 6 תווים...">
+        </div>
+
+        <div class="skills-section">
+            <div class="skills-title">איזה ציוד יש ברשותך? (יעזור לנו להתאים לך משימות)</div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="skill_car" value="רכב">
+                <label for="skill_car">🚗 רכב פרטי (לניידות / סחיבה)</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="skill_ladder" value="סולם">
+                <label for="skill_ladder">🪜 סולם</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="skill_tools" value="כלי עבודה">
+                <label for="skill_tools">🔨 ארגז כלי עבודה בסיסי</label>
+            </div>
+        </div>
+
+        <button class="btn-submit" onclick="performRegistration()">סיים הרשמה</button>
+
+        <div class="back-to-login">
+            כבר רשום? <a href="login.html">חזור למסך ההתחברות</a>
+        </div>
+    </div>
+
+    <script>
+        function performRegistration() {
+            const name = document.getElementById('fullName').value;
+            const phone = document.getElementById('phone').value;
+            
+            if(name === "" || phone === "") {
+                alert("אנא מלא את כל שדות החובה (שם וטלפון).");
+                return;
+            }
+
+            // סימולציה של שמירת הנתונים במסד הנתונים והצלחה
+            alert("תודה רבה " + name + "!\nנרשמת בהצלחה למערכת Aidly.\nכעת תועבר למסך ההתחברות.");
+            
+            // הפניה חזרה למסך ההתחברות
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

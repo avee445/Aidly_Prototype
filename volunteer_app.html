@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aidly - Volunteer App</title>
+    <style>
+        /* עיצוב בסיסי לאפליקציה */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        /* מסגרת שתיראה כמו מסך של טלפון נייד */
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        /* סרגל עליון */
+        .header {
+            background-color: #2e8b57; /* ירוק שמשדר עזרה וקהילה */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 14px;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+        /* אזור המשימות */
+        .tasks-list {
+            padding: 20px;
+        }
+        .task-card {
+            background-color: #fff;
+            border: 1px solid #e1e4e8;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .task-card:hover {
+            transform: translateY(-2px);
+        }
+        .task-title {
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .task-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .highlight {
+            color: #d9534f; /* אדום לדחיפות / קרבה */
+            font-weight: bold;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #e9ecef;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 5px;
+            color: #495057;
+        }
+        /* כפתור אישור משימה */
+        .btn-accept {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-accept:hover {
+            background-color: #218838;
+        }
+        .no-tasks {
+            text-align: center;
+            color: #777;
+            margin-top: 30px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1 style="margin: 0;">Aidly</h1>
+        <a href="login.html" style="color: #e9ecef; text-decoration: none; font-size: 14px; background: rgba(0,0,0,0.2); padding: 5px 10px; border-radius: 5px;">התנתק 🚪</a>
+    </div>
+    <p style="margin: 10px 0 0 0; font-size: 16px; text-align: right;">שלום!</p>
+            <div class="stats">
+                <span>זמין להתנדבות: ✔️</span>
+                <span id="xp-counter">150 XP 🏆</span>
+            </div>
+        </div>
+
+        <div class="tasks-list" id="tasks-container">
+            <h3 style="margin-top: 0; color: #444;">משימות חמות באזורך</h3>
+
+            <div class="task-card" id="task-1">
+                <div class="task-title">החלפת נורה בתקרה</div>
+                <div class="task-details">
+                    📍 רחוב הרצל 15 (מרחק: <span class="highlight">200 מטר</span>)<br>
+                    👤 שרה כהן (בת 82)<br>
+                    <span class="badge">🔨 ציוד נדרש: סולם</span>
+                    <span class="badge">⚡ רגיל</span>
+                </div>
+                <button class="btn-accept" onclick="acceptTask('task-1', 50)">אני אקח את זה!</button>
+            </div>
+
+            <div class="task-card" id="task-2">
+                <div class="task-details">
+                <div class="task-title">סיוע בהורדת שקית אשפה כבדה</div>
+                    📍 רחוב ויצמן 8 (מרחק: <span class="highlight">450 מטר</span>)<br>
+                    👤 משה לוי (בן 88)<br>
+                    <span class="badge">💪 ללא ציוד</span>
+                    <span class="badge" style="color: #d9534f;">🚨 דחוף</span>
+                </div>
+                <button class="btn-accept" onclick="acceptTask('task-2', 30)">אני אקח את זה!</button>
+            </div>
+        </div>
+
+        <div class="no-tasks" id="no-tasks-msg">
+            <h3>אין משימות פתוחות כרגע!</h3>
+            <p>תודה שאתה עוזר לקהילה. נודיע לך כשיהיה צורך.</p>
+        </div>
+    </div>
+
+    <script>
+        let currentXP = 150;
+        let tasksRemaining = 2;
+
+        function acceptTask(taskId, pointsToEarn) {
+            // הקפצת הודעת אישור שמדמה קריאה לשרת
+            alert("כל הכבוד מאלק! \nהמשימה התקבלה. הודעת SMS נשלחה לקשיש שאתה בדרך.");
+            
+            // העלמת המשימה מהמסך
+            const taskElement = document.getElementById(taskId);
+            taskElement.style.display = 'none';
+            
+            // הוספת נקודות (Gamification)
+            currentXP += pointsToEarn;
+            document.getElementById('xp-counter').innerText = currentXP + " XP 🏆";
+
+            // בדיקה אם נשארו משימות
+            tasksRemaining--;
+            if(tasksRemaining === 0) {
+                document.getElementById('no-tasks-msg').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
